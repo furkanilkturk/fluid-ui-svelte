@@ -103,6 +103,79 @@
 	--color-error-800: #991b1b;
 	--color-error-900: #7f1d1d;
 	--color-error-950: #450a0a;
+
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
+}
+
+/* ==========================================================================
+   SEMANTIC LAYER
+   Roles, not colours. Components only ever reference these, so a theme can
+   retune light and dark independently without touching a single component
+   rule. Declared inline so utilities compile to var() indirections that
+   :root and .dark can override at runtime.
+   ========================================================================== */
+
+@theme inline {
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-surface-sunken: var(--surface-sunken);
+	--color-surface-hover: var(--surface-hover);
+	--color-content: var(--content);
+	--color-content-muted: var(--content-muted);
+	--color-content-subtle: var(--content-subtle);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-overlay: var(--overlay);
+	--color-on-accent: var(--on-accent);
+	--color-accent-soft: var(--accent-soft);
+	--color-accent-hover: var(--accent-hover);
+	--color-error-soft: var(--error-soft);
+	--color-control-track: var(--control-track);
+	--color-control-knob: var(--control-knob);
+}
+
+/* .light and .dark may be nested at any depth: every component style below
+   resolves through these properties, so an island inherits its own mode. */
+:root,
+:where(.light) {
+	--surface: var(--color-neutral-50);
+	--surface-raised: var(--color-white);
+	--surface-sunken: var(--color-neutral-200);
+	--surface-hover: var(--color-neutral-100);
+	--content: var(--color-neutral-950);
+	--content-muted: var(--color-neutral-700);
+	--content-subtle: var(--color-neutral-400);
+	--border: var(--color-neutral-200);
+	--border-strong: var(--color-neutral-300);
+	--overlay: rgb(0 0 0 / 0.3);
+	--on-accent: var(--color-neutral-50);
+	--accent-soft: color-mix(in oklab, var(--color-primary-500) 10%, var(--surface));
+	--accent-hover: var(--color-primary-700);
+	--error-soft: color-mix(in oklab, var(--color-error-500) 10%, var(--surface));
+	--control-track: var(--color-neutral-200);
+	--control-knob: var(--color-white);
+}
+
+:where(.dark) {
+	--surface: var(--color-neutral-900);
+	--surface-raised: var(--color-neutral-800);
+	--surface-sunken: var(--color-neutral-950);
+	--surface-hover: var(--color-neutral-800);
+	--content: var(--color-neutral-50);
+	--content-muted: var(--color-neutral-300);
+	--content-subtle: var(--color-neutral-500);
+	--border: var(--color-neutral-700);
+	--border-strong: var(--color-neutral-600);
+	--overlay: rgb(0 0 0 / 0.5);
+	--on-accent: var(--color-neutral-50);
+	--accent-soft: color-mix(in oklab, var(--color-primary-500) 22%, var(--surface));
+	--accent-hover: var(--color-primary-300);
+	--error-soft: color-mix(in oklab, var(--color-error-500) 22%, var(--surface));
+	--control-track: var(--color-neutral-700);
+	--control-knob: var(--color-neutral-50);
 }
 
 /* ==========================================================================
@@ -115,16 +188,16 @@
 	@apply items-center gap-1 rounded-md p-2 transition-all duration-500;
 }
 .fluid-button-primary {
-	@apply bg-primary-500 text-neutral-50 hover:bg-primary-400;
+	@apply bg-primary-500 text-on-accent hover:bg-primary-400;
 }
 .fluid-button-secondary {
-	@apply bg-secondary-500 text-neutral-50 hover:bg-secondary-400;
+	@apply bg-secondary-500 text-on-accent hover:bg-secondary-400;
 }
 .fluid-button-outline {
-	@apply text-primary-500 outline-2 outline-primary-500 hover:bg-primary-500 hover:text-neutral-50;
+	@apply text-primary-500 outline-2 outline-primary-500 hover:bg-primary-500 hover:text-on-accent;
 }
 .fluid-button-transparent {
-	@apply text-primary-500 hover:text-primary-700 dark:hover:text-neutral-50;
+	@apply text-primary-500 hover:text-accent-hover;
 }
 
 /* Container ----------------------- */
@@ -134,7 +207,7 @@
 
 section,
 main.fluid-container {
-	@apply min-w-0 bg-neutral-50 transition-all duration-500 dark:bg-neutral-900;
+	@apply min-w-0 bg-surface transition-all duration-500;
 }
 
 /* Form ---------------------------- */
@@ -152,7 +225,7 @@ main.fluid-container {
 
 /* Input Field --------------------- */
 .fluid-input-field {
-	@apply rounded-md bg-neutral-50 p-1 outline-1 outline-primary-500 transition-all focus:outline-2 focus:outline-primary-500 dark:bg-neutral-800 dark:text-neutral-50;
+	@apply rounded-md bg-surface-raised p-1 text-content outline-1 outline-primary-500 transition-all focus:outline-2 focus:outline-primary-500;
 }
 .fluid-input-field-error {
 	@apply outline-2 outline-error-500;
@@ -160,26 +233,26 @@ main.fluid-container {
 
 /* Link ---------------------------- */
 .fluid-link {
-	@apply text-neutral-950 transition-all visited:text-primary-300 hover:text-neutral-500 dark:text-neutral-50 dark:hover:text-neutral-300;
+	@apply text-content transition-all visited:text-primary-300 hover:text-content-muted;
 }
 
 /* List ---------------------------- */
 .fluid-unordered-list {
-	@apply list-disc text-neutral-950 dark:text-neutral-50;
+	@apply list-disc text-content;
 }
 .fluid-ordered-list {
-	@apply list-decimal text-neutral-950 dark:text-neutral-50;
+	@apply list-decimal text-content;
 }
 
 /* Table --------------------------- */
 .fluid-table {
-	@apply w-full border-separate border-spacing-0 overflow-hidden rounded-md border transition-all duration-500 dark:border-neutral-300;
+	@apply w-full border-separate border-spacing-0 overflow-hidden rounded-md border border-border transition-all duration-500;
 }
 .fluid-table-head {
-	@apply bg-neutral-200 transition-all duration-500 dark:bg-neutral-800;
+	@apply bg-surface-sunken transition-all duration-500;
 }
 .fluid-table-row {
-	@apply transition-all duration-500 even:bg-neutral-200 dark:even:bg-neutral-800;
+	@apply transition-all duration-500 even:bg-surface-sunken;
 }
 .fluid-table-cell {
 	@apply border-collapse bg-clip-padding text-center transition-all duration-500;
@@ -187,12 +260,78 @@ main.fluid-container {
 .fluid-table-body {
 }
 .fluid-table-footer {
-	@apply bg-clip-padding p-2 transition-all duration-500 odd:bg-neutral-100 dark:odd:bg-neutral-800;
+	@apply bg-clip-padding p-2 transition-all duration-500 odd:bg-surface-hover;
 }
 
 /* Text ---------------------------- */
 .fluid-text {
-	@apply text-neutral-950 transition-all duration-500 dark:text-neutral-50;
+	@apply text-content transition-all duration-500;
+}
+
+/* Badge --------------------------- */
+.fluid-badge {
+	@apply inline-flex items-center gap-1 rounded-full bg-surface-sunken px-2.5 py-0.5 text-xs font-semibold text-content transition-colors;
+}
+.fluid-badge-primary {
+	@apply bg-primary-500 text-on-accent;
+}
+.fluid-badge-secondary {
+	@apply bg-secondary-500 text-on-accent;
+}
+.fluid-badge-success {
+	@apply bg-success-500 text-on-accent;
+}
+.fluid-badge-warning {
+	@apply bg-warning-500 text-neutral-950;
+}
+.fluid-badge-error {
+	@apply bg-error-500 text-on-accent;
+}
+.fluid-badge-info {
+	@apply bg-info-500 text-on-accent;
+}
+.fluid-badge-outline {
+	@apply border border-border bg-transparent text-content;
+}
+
+/* Checkbox ------------------------ */
+.fluid-checkbox-input {
+	@apply h-4 w-4 cursor-pointer rounded border-border text-primary-500 accent-primary-500 transition-all focus:ring-2 focus:ring-primary-500 focus:ring-offset-1;
+}
+.fluid-checkbox-label {
+	@apply text-content;
+}
+
+/* Radio --------------------------- */
+.fluid-radio-input {
+	@apply h-4 w-4 cursor-pointer rounded-full border-border text-primary-500 accent-primary-500 transition-all focus:ring-2 focus:ring-primary-500 focus:ring-offset-1;
+}
+.fluid-radio-label {
+	@apply text-content;
+}
+
+/* Divider ------------------------- */
+.fluid-divider {
+	@apply border-border;
+}
+.fluid-divider-horizontal {
+	@apply border-border;
+}
+.fluid-divider-vertical {
+	@apply border-border;
+}
+.fluid-divider-label {
+	@apply font-medium text-content-subtle;
+}
+
+/* Select -------------------------- */
+.fluid-select {
+	@apply cursor-pointer rounded-md bg-surface-raised p-2 text-content outline-1 outline-primary-500 transition-all focus:outline-2 focus:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Kbd ----------------------------- */
+.fluid-kbd {
+	@apply inline-flex items-center justify-center rounded border border-border bg-surface-sunken px-1.5 py-0.5 font-mono text-xs font-semibold text-content shadow-xs;
 }
 
 /* ==========================================================================
@@ -205,7 +344,7 @@ main.fluid-container {
 	@apply flex-col;
 }
 .fluid-accordion-header {
-	@apply items-center rounded-md p-2 transition-all hover:bg-neutral-200 dark:text-neutral-50 dark:hover:bg-neutral-800;
+	@apply items-center rounded-md p-2 text-content transition-all hover:bg-surface-hover;
 }
 .fluid-accordion-body {
 	@apply flex w-full flex-col gap-1 p-2;
@@ -223,13 +362,13 @@ main.fluid-container {
 	@apply gap-4;
 }
 .fluid-calendar-cell {
-	@apply dark:text-neutral-50;
+	@apply text-content;
 }
 .fluid-calendar-cell-selected {
-	@apply bg-primary-600 text-neutral-50;
+	@apply bg-primary-600 text-on-accent;
 }
 .fluid-calendar-cell-in-range {
-	@apply bg-primary-400 text-neutral-50;
+	@apply bg-primary-400 text-on-accent;
 }
 .fluid-calendar-cell-rolling-day {
 	@apply opacity-25;
@@ -245,13 +384,13 @@ main.fluid-container {
 
 /* Code Block ---------------------- */
 .fluid-code-block-container {
-	@apply rounded-md bg-neutral-200 py-2 font-mono text-sm text-neutral-800 dark:bg-neutral-950 dark:text-neutral-300;
+	@apply rounded-md bg-surface-sunken py-2 font-mono text-sm text-content-muted;
 }
 .fluid-code-block-row {
 	@apply gap-2;
 }
 .fluid-code-block-index {
-	@apply border-r border-neutral-500 bg-neutral-200 text-right text-neutral-500 select-none dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-500;
+	@apply border-r border-border bg-surface-sunken text-right text-content-subtle select-none;
 }
 .fluid-code-block-content {
 	@apply px-4;
@@ -259,26 +398,26 @@ main.fluid-container {
 
 /* Drawer -------------------------- */
 .fluid-drawer-container {
-	@apply bg-black/30 backdrop-blur-sm;
+	@apply bg-overlay backdrop-blur-sm;
 }
 .fluid-drawer-panel {
-	@apply bg-white p-6 shadow-xl transition-all dark:bg-neutral-900;
+	@apply bg-surface-raised p-6 shadow-xl transition-all;
 }
 
 /* Draggable ----------------------- */
 .fluid-draggable {
-	@apply rounded-md border bg-white p-4 shadow-sm transition-all dark:border-neutral-700 dark:bg-neutral-800;
+	@apply rounded-md border border-border bg-surface-raised p-4 shadow-sm transition-all;
 }
 
 /* Dropzone ------------------------ */
 .fluid-dropzone {
-	@apply flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-neutral-300 bg-neutral-50 p-12 transition-all duration-200 dark:border-neutral-700 dark:bg-neutral-900;
+	@apply flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-border-strong bg-surface p-12 transition-all duration-200;
 }
 .fluid-dropzone.drag-over {
-	@apply border-primary-500 bg-primary-50 dark:bg-primary-950/20;
+	@apply border-primary-500 bg-accent-soft;
 }
 .fluid-dropzone.drag-invalid {
-	@apply border-error-500 bg-error-50 dark:bg-error-950/20;
+	@apply border-error-500 bg-error-soft;
 }
 
 /* Page ---------------------------- */
@@ -296,10 +435,10 @@ main.fluid-container {
 
 /* Switch -------------------------- */
 .fluid-switch-button {
-	@apply bg-neutral-200;
+	@apply bg-control-track;
 }
 .fluid-switch-circle {
-	@apply bg-white shadow;
+	@apply bg-control-knob shadow;
 }
 .fluid-switch-button.checked {
 	@apply bg-primary-600;
@@ -310,27 +449,27 @@ main.fluid-container {
 	@apply relative inline-block;
 }
 .fluid-popover-content {
-	@apply absolute z-50 rounded-md border border-neutral-200 bg-white p-4 shadow-xl dark:border-neutral-700 dark:bg-neutral-900;
+	@apply absolute z-50 rounded-md border border-border bg-surface-raised p-4 shadow-xl;
 }
 .fluid-popover-top {
 	@apply bottom-full left-1/2 mb-2 -translate-x-1/2;
 }
 .fluid-popover-bottom {
-	@apply left-1/2 top-full mt-2 -translate-x-1/2;
+	@apply top-full left-1/2 mt-2 -translate-x-1/2;
 }
 .fluid-popover-left {
-	@apply right-full top-1/2 mr-2 -translate-y-1/2;
+	@apply top-1/2 right-full mr-2 -translate-y-1/2;
 }
 .fluid-popover-right {
-	@apply left-full top-1/2 ml-2 -translate-y-1/2;
+	@apply top-1/2 left-full ml-2 -translate-y-1/2;
 }
 
 /* Modal --------------------------- */
 .fluid-modal-container {
-	@apply fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4;
+	@apply fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4 backdrop-blur-sm;
 }
 .fluid-modal-panel {
-	@apply bg-white dark:bg-neutral-900 rounded-lg shadow-xl max-w-lg w-full overflow-hidden transition-all;
+	@apply w-full max-w-lg overflow-hidden rounded-lg bg-surface-raised shadow-xl transition-all;
 }
 
 /* Breadcrumb ---------------------- */
@@ -338,13 +477,13 @@ main.fluid-container {
 	@apply flex items-center gap-2 text-sm;
 }
 .fluid-breadcrumb-list {
-	@apply flex items-center flex-wrap gap-2 list-none p-0 m-0;
+	@apply m-0 flex list-none flex-wrap items-center gap-2 p-0;
 }
 .fluid-breadcrumb-item {
 	@apply flex items-center gap-2;
 }
 .fluid-breadcrumb-separator {
-	@apply text-neutral-400 select-none;
+	@apply text-content-subtle select-none;
 }
 
 /* Pagination ---------------------- */
@@ -352,32 +491,163 @@ main.fluid-container {
 	@apply flex items-center gap-1;
 }
 .fluid-pagination-button {
-	@apply min-w-[2.5rem] h-10 px-2 flex items-center justify-center rounded-md border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+	@apply flex h-10 min-w-[2.5rem] items-center justify-center rounded-md border border-border px-2 text-content transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-50;
 }
 .fluid-pagination-button-active {
-	@apply bg-primary-500 text-white border-primary-500 hover:bg-primary-600;
+	@apply border-primary-500 bg-primary-500 text-on-accent hover:bg-primary-600;
 }
 
 /* Notification Area --------------- */
 .fluid-notification-area {
-	@apply fixed z-[100] flex flex-col gap-2 p-4 pointer-events-none;
+	@apply pointer-events-none fixed z-[100] flex flex-col gap-2 p-4;
 }
-.fluid-notification-area-top-right { @apply top-0 right-0; }
-.fluid-notification-area-top-left { @apply top-0 left-0; }
-.fluid-notification-area-bottom-right { @apply bottom-0 right-0 flex-col-reverse; }
-.fluid-notification-area-bottom-left { @apply bottom-0 left-0 flex-col-reverse; }
+.fluid-notification-area-top-right {
+	@apply top-0 right-0;
+}
+.fluid-notification-area-top-left {
+	@apply top-0 left-0;
+}
+.fluid-notification-area-bottom-right {
+	@apply right-0 bottom-0 flex-col-reverse;
+}
+.fluid-notification-area-bottom-left {
+	@apply bottom-0 left-0 flex-col-reverse;
+}
 
 .fluid-notification {
-	@apply pointer-events-auto min-w-[300px] max-w-md rounded-lg border border-neutral-200 bg-white p-4 shadow-lg transition-all dark:border-neutral-700 dark:bg-neutral-800 flex items-start gap-3;
+	@apply pointer-events-auto flex max-w-md min-w-[300px] items-start gap-3 rounded-lg border border-border bg-surface-raised p-4 text-content shadow-lg transition-all;
 }
-.fluid-notification-success { @apply border-l-4 border-l-success-500; }
-.fluid-notification-error { @apply border-l-4 border-l-error-500; }
-.fluid-notification-warning { @apply border-l-4 border-l-warning-500; }
-.fluid-notification-info { @apply border-l-4 border-l-info-500; }
+.fluid-notification-success {
+	@apply border-l-4 border-l-success-500;
+}
+.fluid-notification-error {
+	@apply border-l-4 border-l-error-500;
+}
+.fluid-notification-warning {
+	@apply border-l-4 border-l-warning-500;
+}
+.fluid-notification-info {
+	@apply border-l-4 border-l-info-500;
+}
 
 .fluid-notification-content {
 	@apply flex-1;
 }
 .fluid-notification-close {
-	@apply text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 transition-colors;
+	@apply text-content-subtle transition-colors hover:text-content;
+}
+
+/* Tabs ---------------------------- */
+.fluid-tabs-container {
+	@apply w-full;
+}
+.fluid-tabs-list {
+	@apply gap-1 border-border;
+}
+.fluid-tabs-tab {
+	@apply rounded-t-md text-content-muted hover:bg-surface-hover hover:text-content;
+}
+.fluid-tabs-tab-active {
+	@apply border-b-2 border-primary-500 bg-surface-raised text-primary-500;
+}
+.fluid-tabs-panel {
+	@apply pt-4 text-content focus:outline-none;
+}
+
+/* Tooltip ------------------------- */
+.fluid-tooltip-content {
+	@apply rounded-md bg-neutral-900 px-2.5 py-1 text-xs text-neutral-100 shadow-md backdrop-blur-sm dark:bg-neutral-100 dark:text-neutral-900;
+}
+
+/* Alert --------------------------- */
+.fluid-alert-container {
+	@apply transition-all;
+}
+.fluid-alert-info {
+	@apply border-info-200 bg-info-50 text-info-900 dark:border-info-900 dark:bg-info-950 dark:text-info-100;
+}
+.fluid-alert-success {
+	@apply border-success-200 bg-success-50 text-success-900 dark:border-success-900 dark:bg-success-950 dark:text-success-100;
+}
+.fluid-alert-warning {
+	@apply border-warning-200 bg-warning-50 text-warning-900 dark:border-warning-900 dark:bg-warning-950 dark:text-warning-100;
+}
+.fluid-alert-error {
+	@apply border-error-200 bg-error-50 text-error-900 dark:border-error-900 dark:bg-error-950 dark:text-error-100;
+}
+
+/* Progress ------------------------ */
+.fluid-progress-track {
+	@apply bg-surface-sunken;
+}
+.fluid-progress-bar {
+	@apply bg-primary-500;
+}
+.fluid-progress-indeterminate {
+	@apply animate-pulse bg-primary-500;
+}
+
+/* Avatar -------------------------- */
+.fluid-avatar-container {
+	@apply bg-surface-sunken;
+}
+.fluid-avatar-fallback {
+	@apply bg-surface-sunken font-medium text-content;
+}
+
+/* Combobox ------------------------ */
+.fluid-combobox-container {
+	@apply w-full;
+}
+.fluid-combobox-trigger {
+	@apply cursor-pointer;
+}
+.fluid-combobox-dropdown {
+	@apply z-50;
+}
+.fluid-combobox-item {
+	@apply cursor-pointer;
+}
+.fluid-combobox-item-selected {
+	@apply font-semibold;
+}
+
+/* Slider -------------------------- */
+.fluid-slider-container {
+	@apply w-full;
+}
+.fluid-slider-track {
+	@apply cursor-pointer;
+}
+.fluid-slider-fill {
+	@apply bg-primary-500;
+}
+.fluid-slider-thumb {
+	@apply bg-primary-500;
+}
+
+/* Context Menu -------------------- */
+.fluid-context-menu-wrapper {
+	@apply inline-block;
+}
+.fluid-context-menu-panel {
+	@apply z-50;
+}
+
+/* Skeleton ------------------------ */
+.fluid-skeleton {
+	@apply animate-pulse bg-surface-sunken;
+}
+
+/* Spinner ------------------------- */
+.fluid-spinner {
+	@apply inline-block animate-spin rounded-full border-solid border-current border-t-transparent;
+}
+
+/* PinInput ------------------------ */
+.fluid-pin-input-container {
+	@apply flex items-center gap-2;
+}
+.fluid-pin-input-cell {
+	@apply h-11 w-11 rounded-md border border-border bg-surface-raised text-center font-mono text-lg font-semibold text-content shadow-xs transition-all focus:border-primary-500 focus:outline-2 focus:outline-primary-500 disabled:cursor-not-allowed;
 }

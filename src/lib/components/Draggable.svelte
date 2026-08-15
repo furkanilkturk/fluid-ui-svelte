@@ -20,7 +20,7 @@
 	id={componentId}
 	draggable="true"
 	{ondragstart}
-	class={mergeClasses(variant, 'cursor-grab active:cursor-grabbing fluid-draggable')}
+	class={mergeClasses(variant, 'fluid-draggable cursor-grab active:cursor-grabbing')}
 >
 	{@render children()}
 </Container>

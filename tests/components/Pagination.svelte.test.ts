@@ -27,12 +27,18 @@ describe('Pagination', () => {
 
 	test('Interaction', async () => {
 		let currentPage = 1;
-		const onPageChange = vi.fn(async (p) => { currentPage = p; });
+		const onPageChange = vi.fn(async (p) => {
+			currentPage = p;
+		});
 
 		render(Pagination, {
 			componentId: 'pagination-interaction',
-			get currentPage() { return currentPage; },
-			set currentPage(v) { currentPage = v; },
+			get currentPage() {
+				return currentPage;
+			},
+			set currentPage(v) {
+				currentPage = v;
+			},
 			totalPages: 5,
 			onPageChange
 		});

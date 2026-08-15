@@ -62,9 +62,9 @@ describe('ImageCrop', () => {
 
 		const wrapper = page.getByTestId('crop-dimensions');
 		const canvas = wrapper.element().querySelector('canvas') as HTMLCanvasElement;
-		
+
 		// Wait for the effect to run
-		await new Promise(resolve => setTimeout(resolve, 50));
+		await new Promise((resolve) => setTimeout(resolve, 50));
 
 		expect(canvas.width).toBe(mockImageBitmap.width);
 		expect(canvas.height).toBe(mockImageBitmap.height);
@@ -79,12 +79,16 @@ describe('ImageCrop', () => {
 			aspectRatio: { x: 1, y: 1 },
 			padding: 10,
 			// Bindable prop test using getter/setter pattern for Svelte 5 props
-			get resultImage() { return result; },
-			set resultImage(value) { result = value; }
+			get resultImage() {
+				return result;
+			},
+			set resultImage(value) {
+				result = value;
+			}
 		});
 
 		// Wait for the effect to run and generate the image
-		await new Promise(resolve => setTimeout(resolve, 100));
+		await new Promise((resolve) => setTimeout(resolve, 100));
 
 		expect(result).toBeDefined();
 		expect(result).toContain('data:image/png;base64');

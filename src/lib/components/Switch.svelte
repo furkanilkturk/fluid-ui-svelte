@@ -23,7 +23,7 @@
 	id={componentId}
 	class={mergeClasses(
 		variant,
-		`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 fluid-switch-button ${checked ? 'checked' : ''}`
+		`fluid-switch-button relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${checked ? 'checked' : ''}`
 	)}
 	onclick={async (event) => {
 		if (!disabled) {

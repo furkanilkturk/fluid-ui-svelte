@@ -575,3 +575,176 @@ body {
 #global-layout .fluid-table-cell:not(.documentation-preview *) {
 	@apply border-t border-rule text-left align-top dark:border-rule-dark;
 }
+
+/* ==========================================================================
+   THEME EDITOR
+   ========================================================================== */
+
+.theme-editor-grid {
+	@apply flex flex-col gap-10;
+}
+
+.theme-preset-row {
+	@apply flex flex-wrap gap-3;
+}
+#global-layout .theme-preset {
+	@apply flex cursor-pointer items-center gap-3 rounded-lg border border-rule bg-paper-raised px-4 py-3 transition-all hover:border-signal dark:border-rule-dark dark:bg-ink-raised;
+}
+#global-layout .theme-preset.active {
+	@apply border-signal outline-1 outline-signal;
+}
+.theme-preset-swatches {
+	@apply flex items-center;
+}
+.theme-preset-swatch {
+	@apply -ml-1.5 size-4 rounded-full border border-paper-raised first:ml-0 dark:border-ink-raised;
+}
+.theme-preset-name {
+	@apply text-sm font-medium text-graphite dark:text-slate;
+}
+
+.theme-role-list {
+	@apply grid grid-cols-1 gap-5 sm:grid-cols-2;
+}
+.theme-role {
+	@apply flex flex-col gap-2;
+}
+.theme-role-label {
+	@apply text-sm font-medium text-graphite dark:text-slate;
+}
+.theme-role-controls {
+	@apply flex items-center gap-2;
+}
+.theme-color-input {
+	@apply size-8 cursor-pointer rounded-md border border-rule bg-transparent p-0.5 dark:border-rule-dark;
+}
+.theme-ramp {
+	@apply flex h-6 overflow-hidden rounded-md border border-rule dark:border-rule-dark;
+}
+.theme-ramp-stop {
+	@apply flex-1;
+}
+
+.theme-radius-row {
+	@apply flex flex-wrap gap-3;
+}
+#global-layout .theme-radius {
+	@apply flex cursor-pointer items-center gap-2 rounded-lg border border-rule bg-paper-raised px-4 py-3 text-sm text-graphite transition-all hover:border-signal dark:border-rule-dark dark:bg-ink-raised dark:text-slate;
+}
+#global-layout .theme-radius.active {
+	@apply border-signal outline-1 outline-signal;
+}
+.theme-radius-sample {
+	@apply size-5 border-2 border-signal;
+}
+
+.theme-preview {
+	@apply flex flex-col gap-6;
+}
+.theme-preview-row {
+	@apply flex flex-wrap items-center gap-4;
+}
+.theme-status {
+	@apply rounded-md px-3 py-1 text-sm font-medium;
+}
+.theme-status-success {
+	@apply bg-success-100 text-success-800;
+}
+.theme-status-warning {
+	@apply bg-warning-100 text-warning-800;
+}
+.theme-status-info {
+	@apply bg-info-100 text-info-800;
+}
+.theme-status-error {
+	@apply bg-error-100 text-error-800;
+}
+
+.theme-export-actions {
+	@apply flex flex-wrap items-center gap-3;
+}
+
+/* ==========================================================================
+   THEME DOCK
+   ========================================================================== */
+
+.theme-dock {
+	@apply pointer-events-none fixed right-4 bottom-4 z-[90] flex flex-col items-end gap-2;
+}
+#global-layout .theme-dock-toggle {
+	@apply pointer-events-auto flex cursor-pointer items-center gap-2 rounded-full border border-rule bg-paper-raised px-4 py-2.5 text-graphite shadow-lg transition-all hover:border-signal dark:border-rule-dark dark:bg-ink-raised dark:text-slate;
+}
+.theme-dock-toggle-label {
+	@apply text-sm font-medium;
+}
+
+.theme-dock-panel {
+	@apply pointer-events-auto flex w-72 flex-col gap-4 rounded-xl border border-rule bg-paper-raised p-4 shadow-xl dark:border-rule-dark dark:bg-ink-raised;
+}
+.theme-dock-header {
+	@apply flex items-center justify-between;
+}
+.theme-dock-title {
+	@apply font-display text-base font-semibold text-ink dark:text-paper;
+}
+.theme-dock-section {
+	@apply flex flex-col gap-2;
+}
+.theme-dock-label {
+	@apply text-xs font-medium tracking-wide text-slate uppercase;
+}
+
+.theme-dock-presets {
+	@apply flex flex-wrap gap-2;
+}
+#global-layout .theme-dock-preset {
+	@apply cursor-pointer rounded-full border-2 border-transparent p-0.5 transition-all;
+}
+#global-layout .theme-dock-preset.active {
+	@apply border-signal;
+}
+.theme-dock-preset-swatch {
+	@apply block size-6 rounded-full;
+}
+
+.theme-dock-colors {
+	@apply grid grid-cols-2 gap-x-3 gap-y-2;
+}
+.theme-dock-color {
+	@apply flex cursor-pointer items-center gap-2;
+}
+.theme-dock-color-input {
+	@apply size-5 shrink-0 cursor-pointer rounded border border-rule bg-transparent p-0 dark:border-rule-dark;
+}
+.theme-dock-color-name {
+	@apply truncate text-xs text-graphite dark:text-slate;
+}
+
+.theme-dock-radii {
+	@apply flex gap-2;
+}
+#global-layout .theme-dock-radius {
+	@apply flex cursor-pointer items-center justify-center rounded-md border border-rule p-1.5 transition-all dark:border-rule-dark;
+}
+#global-layout .theme-dock-radius.active {
+	@apply border-signal outline-1 outline-signal;
+}
+.theme-dock-radius-sample {
+	@apply block size-4 border-2 border-signal;
+}
+
+.theme-dock-footer {
+	@apply flex items-center justify-between border-t border-rule pt-3 dark:border-rule-dark;
+}
+.theme-dock-link {
+	@apply flex items-center gap-1 text-sm font-medium text-signal hover:underline;
+}
+#global-layout .theme-dock-reset {
+	@apply cursor-pointer rounded-md px-2 py-1 text-sm text-graphite transition-all hover:text-signal dark:text-slate;
+}
+
+@media (max-width: 640px) {
+	.theme-dock-panel {
+		@apply w-[calc(100vw-2rem)];
+	}
+}
