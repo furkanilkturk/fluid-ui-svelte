@@ -91,10 +91,10 @@
 			</Container>
 
 			<Container class="flex items-center gap-3 pt-4">
-				<Link href="/documentation/getting-started" class="fluid-button-primary">
+				<Link href="/documentation/getting-started" class="fluid-button fluid-button-primary">
 					Getting Started Guide
 				</Link>
-				<Link href="/" class="fluid-button-outline">Return Home</Link>
+				<Link href="/" class="fluid-button fluid-button-outline">Return Home</Link>
 			</Container>
 		</Container>
 	</Container>

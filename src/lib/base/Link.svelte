@@ -15,6 +15,12 @@
 	} & HTMLAnchorAttributes = $props();
 </script>
 
-<a {...rest} class={mergeClasses(className, overrideDefaultStyling ? '' : 'fluid-link')}>
-	{@render children()}</a
+<a
+	{...rest}
+	class={mergeClasses(
+		className.includes('fluid-button') || overrideDefaultStyling ? '' : 'fluid-link',
+		className
+	)}
 >
+	{@render children()}
+</a>

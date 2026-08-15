@@ -119,6 +119,11 @@
    ========================================================================== */
 
 @theme inline {
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius-md);
+	--radius-lg: var(--radius-lg);
+	--radius-xl: var(--radius-xl);
+
 	--color-surface: var(--surface);
 	--color-surface-raised: var(--surface-raised);
 	--color-surface-sunken: var(--surface-sunken);
@@ -141,6 +146,11 @@
    resolves through these properties, so an island inherits its own mode. */
 :root,
 :where(.light) {
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
+
 	--surface: var(--color-neutral-50);
 	--surface-raised: var(--color-white);
 	--surface-sunken: var(--color-neutral-200);
@@ -160,6 +170,11 @@
 }
 
 :where(.dark) {
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
+
 	--surface: var(--color-neutral-900);
 	--surface-raised: var(--color-neutral-800);
 	--surface-sunken: var(--color-neutral-950);
@@ -185,19 +200,19 @@
 
 /* Button -------------------------- */
 .fluid-button {
-	@apply items-center gap-1 rounded-md p-2 transition-all duration-500;
+	@apply inline-flex cursor-pointer items-center justify-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
 }
 .fluid-button-primary {
-	@apply bg-primary-500 text-on-accent hover:bg-primary-400;
+	@apply bg-primary-500 text-on-accent hover:bg-primary-600;
 }
 .fluid-button-secondary {
-	@apply bg-secondary-500 text-on-accent hover:bg-secondary-400;
+	@apply bg-secondary-500 text-on-accent hover:bg-secondary-600;
 }
 .fluid-button-outline {
-	@apply text-primary-500 outline-2 outline-primary-500 hover:bg-primary-500 hover:text-on-accent;
+	@apply border border-primary-500 bg-transparent text-primary-500 hover:bg-primary-500 hover:text-on-accent;
 }
 .fluid-button-transparent {
-	@apply text-primary-500 hover:text-accent-hover;
+	@apply bg-transparent text-primary-500 hover:bg-surface-hover hover:text-accent-hover;
 }
 
 /* Container ----------------------- */

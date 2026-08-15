@@ -29,8 +29,8 @@
 			</Container>
 
 			<Container class="flex flex-wrap items-center justify-center gap-3 pt-2">
-				<Link href="/" class="fluid-button-primary">Return Home</Link>
-				<Link href="/documentation/getting-started" class="fluid-button-outline">
+				<Link href="/" class="fluid-button fluid-button-primary">Return Home</Link>
+				<Link href="/documentation/getting-started" class="fluid-button fluid-button-outline">
 					Documentation
 				</Link>
 			</Container>
