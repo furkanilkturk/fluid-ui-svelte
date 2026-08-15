@@ -27,13 +27,13 @@
 	class={mergeClasses('fluid-progress-wrapper flex w-full flex-col gap-1', variant)}
 >
 	{#if showValue && !isIndeterminate}
-		<div class="fluid-progress-header flex items-center justify-between text-xs">
+		<Container class="fluid-progress-header flex items-center justify-between text-xs">
 			<Text type="span" class="fluid-progress-label">Progress</Text>
 			<Text type="span" class="fluid-progress-value font-medium">{percentage}%</Text>
-		</div>
+		</Container>
 	{/if}
 
-	<div
+	<Container
 		role="progressbar"
 		aria-valuenow={isIndeterminate ? undefined : value}
 		aria-valuemin={0}
@@ -45,12 +45,12 @@
 		)}
 	>
 		{#if isIndeterminate}
-			<div class="fluid-progress-indeterminate absolute inset-0 h-full w-full"></div>
+			<Container class="fluid-progress-indeterminate absolute inset-0 h-full w-full" />
 		{:else}
-			<div
+			<Container
 				class="fluid-progress-bar h-full rounded-full transition-all duration-300 ease-out"
 				style={`width: ${percentage}%`}
-			></div>
+			/>
 		{/if}
-	</div>
+	</Container>
 </Container>

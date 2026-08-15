@@ -65,13 +65,13 @@
 			class="fluid-avatar-image h-full w-full rounded-full object-cover"
 		/>
 	{:else if initials}
-		<div
+		<Container
 			class="fluid-avatar-fallback flex h-full w-full items-center justify-center rounded-full bg-neutral-200 text-neutral-800"
 		>
 			<Text type="span" class="fluid-avatar-initials leading-none">{initials}</Text>
-		</div>
+		</Container>
 	{:else}
-		<div
+		<Container
 			class="fluid-avatar-fallback flex h-full w-full items-center justify-center rounded-full bg-neutral-200 text-neutral-500"
 		>
 			<svg class="h-1/2 w-1/2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -79,7 +79,7 @@
 					d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
 				/>
 			</svg>
-		</div>
+		</Container>
 	{/if}
 
 	{#if status}

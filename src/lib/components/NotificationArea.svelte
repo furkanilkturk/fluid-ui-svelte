@@ -54,9 +54,9 @@
 			out:fade={{ duration: 200 }}
 			class={mergeClasses(variant, `fluid-notification fluid-notification-${item.type || 'info'}`)}
 		>
-			<div class="fluid-notification-content">
+			<Container class="fluid-notification-content">
 				<Text>{item.message}</Text>
-			</div>
+			</Container>
 			<Button onclick={async () => remove(item.id)} class="fluid-notification-close p-0!">
 				<span class="text-xl leading-none">&times;</span>
 			</Button>

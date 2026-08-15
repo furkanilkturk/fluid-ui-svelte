@@ -105,10 +105,12 @@
 	)}
 >
 	{#if showValue}
-		<div class="fluid-slider-header flex items-center justify-between text-xs text-content-muted">
+		<Container
+			class="fluid-slider-header flex items-center justify-between text-xs text-content-muted"
+		>
 			<Text type="span">Value</Text>
 			<Text type="span" class="font-semibold text-content">{value}</Text>
-		</div>
+		</Container>
 	{/if}
 
 	<div
@@ -129,21 +131,21 @@
 		)}
 	>
 		<!-- Background rail -->
-		<div class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken">
+		<Container class="h-2 w-full overflow-hidden rounded-full bg-surface-sunken">
 			<!-- Active fill -->
-			<div
+			<Container
 				class="fluid-slider-fill h-full rounded-full bg-primary-500"
 				style={`width: ${percentage}%`}
-			></div>
-		</div>
+			/>
+		</Container>
 
 		<!-- Thumb knob -->
-		<div
+		<Container
 			class={mergeClasses(
 				'fluid-slider-thumb absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-primary-500 shadow transition-transform',
 				isDragging ? 'scale-110 ring-4 ring-primary-500/20' : 'hover:scale-105'
 			)}
 			style={`left: ${percentage}%`}
-		></div>
+		/>
 	</div>
 </Container>

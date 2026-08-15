@@ -96,11 +96,11 @@
 		variant
 	)}
 >
-	<div
+	<Container
 		role="tablist"
 		aria-orientation={orientation}
 		onkeydown={handleKeyDown}
-		tabindex="0"
+		tabindex={0}
 		class={mergeClasses(
 			'fluid-tabs-list flex',
 			orientation === 'vertical' ? 'flex-col border-r' : 'flex-row border-b',
@@ -134,17 +134,17 @@
 				{/if}
 			</Button>
 		{/each}
-	</div>
+	</Container>
 
 	{#if activeItem && activeItem.content}
-		<div
+		<Container
 			id={`${componentId}-panel-${activeItem.id}`}
 			role="tabpanel"
 			aria-labelledby={`${componentId}-tab-${activeItem.id}`}
-			tabindex="0"
+			tabindex={0}
 			class={mergeClasses('fluid-tabs-panel', variant ? `fluid-tabs-panel-${variant}` : '')}
 		>
 			{@render activeItem.content()}
-		</div>
+		</Container>
 	{/if}
 </Container>

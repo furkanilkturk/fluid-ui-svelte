@@ -36,7 +36,9 @@
 				label="Carrier Pigeon (Unavailable)"
 			/>
 			<Text class="text-sm text-neutral-500">
-				Selected option: <span class="font-semibold text-primary-500">{selectedContactMethod}</span>
+				Selected option: <Text type="span" class="font-semibold text-primary-500"
+					>{selectedContactMethod}</Text
+				>
 			</Text>
 		</Container>
 		<CodeBlock code={codeBlockContents.radioBasic} language="svelte" />

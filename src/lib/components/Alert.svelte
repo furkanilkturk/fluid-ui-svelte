@@ -47,12 +47,12 @@
 		)}
 	>
 		{#if icon}
-			<div class="fluid-alert-icon shrink-0">
+			<Container class="fluid-alert-icon shrink-0">
 				{@render icon()}
-			</div>
+			</Container>
 		{/if}
 
-		<div class="fluid-alert-body flex flex-1 flex-col gap-1">
+		<Container class="fluid-alert-body flex flex-1 flex-col gap-1">
 			{#if title}
 				<Text type="h4" class="fluid-alert-title leading-none font-semibold">{title}</Text>
 			{/if}
@@ -62,7 +62,7 @@
 			{#if children}
 				{@render children()}
 			{/if}
-		</div>
+		</Container>
 
 		{#if dismissible}
 			<Button

@@ -142,35 +142,36 @@
 	</Button>
 
 	{#if isOpen}
-		<div
+		<Container
 			id={`${componentId}-backdrop`}
 			class="fluid-combobox-backdrop fixed inset-0 z-40"
 			onclick={() => (isOpen = false)}
 			role="presentation"
-		></div>
+		/>
 
-		<div
+		<Container
 			id={`${componentId}-dropdown`}
 			role="listbox"
 			class={mergeClasses(
 				'fluid-combobox-dropdown absolute top-full left-0 z-50 mt-1 max-h-60 w-full overflow-auto rounded-md border border-border bg-surface-raised p-1 shadow-lg backdrop-blur-sm',
 				variant ? `fluid-combobox-dropdown-${variant}` : ''
 			)}
-			transition:fade={{ duration: 150 }}
+			transitionFn={fade}
+			transitionParams={{ duration: 150 }}
 		>
-			<div class="p-1">
+			<Container class="p-1">
 				<InputField
 					bind:value={searchQuery}
 					placeholder={searchPlaceholder}
 					class="w-full text-xs"
 					autofocus
 				/>
-			</div>
+			</Container>
 
 			{#if filteredOptions.length === 0}
-				<div class="p-3 text-center text-xs text-content-muted">
+				<Container class="p-3 text-center text-xs text-content-muted">
 					<Text type="span">No matching options</Text>
-				</div>
+				</Container>
 			{:else}
 				{#each filteredOptions as option, index (option.value)}
 					<Button
@@ -212,6 +213,6 @@
 					</Button>
 				{/each}
 			{/if}
-		</div>
+		</Container>
 	{/if}
 </Container>

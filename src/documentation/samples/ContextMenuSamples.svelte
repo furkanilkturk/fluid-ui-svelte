@@ -1,40 +1,45 @@
 <script lang="ts">
-	import { Button, Text } from '$lib/base';
+	import { Button, Container, Text } from '$lib/base';
 	import { ContextMenu, CodeBlock } from '$lib/components';
 	import { codeBlockContents } from './codeBlockContents';
 
-	let lastAction = $state('None');
+	let lastAction = $state('');
 </script>
 
-<div class="flex flex-col gap-6">
-	<div>
-		<Text type="h3" class="mb-2 font-semibold">Context Menu Trigger</Text>
-		<div class="flex flex-col gap-3">
+<Container class="flex flex-col gap-6">
+	<Container class="flex flex-col gap-2">
+		<Text type="h3" class="text-lg font-semibold">Right-Click Context Menu</Text>
+		<Container class="flex flex-col gap-3">
 			<ContextMenu>
 				{#snippet trigger()}
-					<div
-						class="flex h-36 w-full max-w-md cursor-context-menu items-center justify-center rounded-lg border-2 border-dashed border-border bg-surface-sunken p-6 text-center text-sm text-content-muted transition-colors hover:border-primary-500"
+					<Container
+						class="flex h-36 w-full max-w-md items-center justify-center rounded-lg border-2 border-dashed border-border bg-surface-raised p-6 text-center select-none"
 					>
-						<Text type="p">Right-click anywhere inside this target area</Text>
-					</div>
+						<Text type="p" class="text-sm text-content-muted">
+							Right-click inside this zone to open contextual menu
+						</Text>
+					</Container>
 				{/snippet}
+
 				{#snippet menu({ close })}
-					<div class="flex min-w-[140px] flex-col gap-0.5">
+					<Container class="flex min-w-[140px] flex-col gap-0.5">
 						<Button
 							onclick={async () => {
 								lastAction = 'Edit';
 								close();
 							}}
-							class="w-full justify-start px-2.5 py-1.5 text-left text-xs"
+							overrideDefaultStyling
+							class="w-full cursor-pointer rounded px-3 py-1.5 text-left text-xs text-content hover:bg-surface-hover"
 						>
-							Edit Item
+							Edit
 						</Button>
 						<Button
 							onclick={async () => {
 								lastAction = 'Duplicate';
 								close();
 							}}
-							class="w-full justify-start px-2.5 py-1.5 text-left text-xs"
+							overrideDefaultStyling
+							class="w-full cursor-pointer rounded px-3 py-1.5 text-left text-xs text-content hover:bg-surface-hover"
 						>
 							Duplicate
 						</Button>
@@ -43,20 +48,25 @@
 								lastAction = 'Delete';
 								close();
 							}}
-							class="w-full justify-start px-2.5 py-1.5 text-left text-xs text-error-600"
+							overrideDefaultStyling
+							class="w-full cursor-pointer rounded px-3 py-1.5 text-left text-xs text-error-600 hover:bg-error-50 dark:hover:bg-error-950/30"
 						>
 							Delete
 						</Button>
-					</div>
+					</Container>
 				{/snippet}
 			</ContextMenu>
 
-			<Text type="p" class="text-xs text-content-muted">
-				Last action clicked: <span class="font-medium text-content">{lastAction}</span>
-			</Text>
-		</div>
-		<div class="mt-4">
+			{#if lastAction}
+				<Text type="p" class="text-xs text-content-muted">
+					Last clicked action: <Text type="span" class="font-semibold text-primary-500"
+						>{lastAction}</Text
+					>
+				</Text>
+			{/if}
+		</Container>
+		<Container class="mt-4">
 			<CodeBlock code={codeBlockContents.contextMenuBasic} language="svelte" />
-		</div>
-	</div>
-</div>
+		</Container>
+	</Container>
+</Container>

@@ -54,22 +54,23 @@
 	</Button>
 
 	{#if isOpen}
-		<div
+		<Container
 			id="{componentId}-content"
-			onclick={(e) => e.stopPropagation()}
+			onclick={async (e) => e.stopPropagation()}
 			onkeydown={(e) => e.stopPropagation()}
 			role="presentation"
 			class={mergeClasses(variant, `fluid-popover-content fluid-popover-${position}`)}
-			transition:transitionFn={transitionParams}
+			{transitionFn}
+			{transitionParams}
 		>
 			{@render content()}
-		</div>
-		<div
+		</Container>
+		<Container
 			id="{componentId}-backdrop"
 			class="fluid-popover-backdrop fixed inset-0 z-40"
-			onclick={close}
+			onclick={async () => close()}
 			onkeydown={(e) => e.key === 'Enter' && close()}
 			role="presentation"
-		></div>
+		/>
 	{/if}
 </Container>

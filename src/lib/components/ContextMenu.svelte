@@ -74,7 +74,7 @@
 
 	{#if isOpen}
 		<!-- Backdrop -->
-		<div
+		<Container
 			id={`${componentId}-backdrop`}
 			class="fluid-context-menu-backdrop fixed inset-0 z-50"
 			onclick={close}
@@ -83,14 +83,14 @@
 				close();
 			}}
 			role="presentation"
-		></div>
+		/>
 
 		<!-- Menu Panel -->
 		<div
 			bind:this={menuElement}
 			id={`${componentId}-menu`}
 			role="menu"
-			tabindex="-1"
+			tabindex={-1}
 			class={mergeClasses(
 				'fluid-context-menu-panel fixed z-50 min-w-[160px] rounded-md border border-border bg-surface-raised p-1 shadow-xl backdrop-blur-sm focus:outline-none',
 				variant ? `fluid-context-menu-panel-${variant}` : ''

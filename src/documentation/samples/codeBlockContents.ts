@@ -973,39 +973,39 @@ const sliderStep = `<Slider bind:value={rating} min={1} max={5} step={0.5} showV
 // --- Context Menu ---
 const contextMenuBasic = `<ContextMenu>
   {#snippet trigger()}
-    <div class="p-8 border rounded-md text-center">
-      Right click anywhere in this area
-    </div>
+    <Container class="p-8 border rounded-md text-center">
+      <Text>Right click anywhere in this area</Text>
+    </Container>
   {/snippet}
   {#snippet menu({ close })}
-    <div class="flex flex-col gap-1">
+    <Container class="flex flex-col gap-1">
       <Button onclick={async () => close()}>Edit</Button>
       <Button onclick={async () => close()}>Duplicate</Button>
       <Button onclick={async () => close()}>Delete</Button>
-    </div>
+    </Container>
   {/snippet}
 </ContextMenu>`;
 
 // --- Kbd ---
-const kbdBasic = `<div class="flex items-center gap-2">
+const kbdBasic = `<Container class="flex items-center gap-2">
   <Text>Press</Text>
   <Kbd>⌘</Kbd>
   <Kbd>K</Kbd>
   <Text>to open spotlight</Text>
-</div>`;
+</Container>`;
 
 // --- Skeleton ---
 const skeletonBasic = `<Skeleton shape="text" />
 <Skeleton shape="rectangle" height="8rem" />
 <Skeleton shape="circle" width="3rem" height="3rem" />`;
 
-const skeletonCard = `<div class="flex items-center gap-4 p-4 border rounded-md">
+const skeletonCard = `<Container class="flex items-center gap-4 p-4 border rounded-md">
   <Skeleton shape="circle" width="3rem" height="3rem" />
-  <div class="flex flex-col gap-2 flex-1">
+  <Container class="flex flex-col gap-2 flex-1">
     <Skeleton shape="text" width="60%" />
     <Skeleton shape="text" width="40%" />
-  </div>
-</div>`;
+  </Container>
+</Container>`;
 
 // --- Spinner ---
 const spinnerBasic = `<Spinner size="md" />`;

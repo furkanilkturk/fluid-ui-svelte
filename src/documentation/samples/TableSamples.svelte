@@ -65,7 +65,7 @@
 					{item}
 				{/snippet}
 				{#snippet footerTemplate()}
-					<div></div>
+					<Container />
 				{/snippet}
 			</Table>
 		</Container>

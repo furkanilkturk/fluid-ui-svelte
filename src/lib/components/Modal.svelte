@@ -64,15 +64,16 @@
 		role="dialog"
 		aria-modal="true"
 	>
-		<div
+		<Container
 			id="{componentId}-panel"
-			onclick={(e) => e.stopPropagation()}
+			onclick={async (e) => e.stopPropagation()}
 			onkeydown={(e) => e.stopPropagation()}
 			role="presentation"
 			class={mergeClasses(variant, 'fluid-modal-panel')}
-			transition:transitionFn={transitionParams}
+			{transitionFn}
+			{transitionParams}
 		>
 			{@render children()}
-		</div>
+		</Container>
 	</Container>
 {/if}

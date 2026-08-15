@@ -21,7 +21,7 @@
 		<Text class="text-neutral-500">Displays exact percentage and supports dynamic updates.</Text>
 		<Container class="documentation-preview flex w-full flex-col gap-4">
 			<Progress value={progressValue} max={100} showValue />
-			<div class="flex gap-2">
+			<Container class="flex gap-2">
 				<Button
 					class="fluid-button-outline text-xs"
 					onclick={async () => {
@@ -38,7 +38,7 @@
 				>
 					+15%
 				</Button>
-			</div>
+			</Container>
 		</Container>
 		<CodeBlock code={codeBlockContents.progressBasic} language="svelte" />
 	</Container>

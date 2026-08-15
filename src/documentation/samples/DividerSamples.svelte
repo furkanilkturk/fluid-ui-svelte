@@ -33,13 +33,13 @@
 		>
 		<Container class="documentation-preview flex w-full flex-col gap-4">
 			<Divider label="OR CONTINUE WITH" />
-			<div class="flex h-8 items-center gap-2">
+			<Container class="flex h-8 items-center gap-2">
 				<Text type="span">Dashboard</Text>
 				<Divider orientation="vertical" />
 				<Text type="span">Settings</Text>
 				<Divider orientation="vertical" />
 				<Text type="span">Billing</Text>
-			</div>
+			</Container>
 		</Container>
 		<CodeBlock code={codeBlockContents.dividerWithLabel} language="svelte" />
 	</Container>

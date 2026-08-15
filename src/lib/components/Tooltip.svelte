@@ -53,15 +53,15 @@
 	onfocusin={showTooltip}
 	onfocusout={hideTooltip}
 >
-	<div
+	<Container
 		class="fluid-tooltip-trigger inline-block"
 		aria-describedby={isOpen ? `${componentId}-content` : undefined}
 	>
 		{@render trigger()}
-	</div>
+	</Container>
 
 	{#if isOpen}
-		<div
+		<Container
 			id={`${componentId}-content`}
 			role="tooltip"
 			class={mergeClasses(
@@ -72,13 +72,14 @@
 				position === 'right' ? 'top-1/2 left-full ml-2 -translate-y-1/2' : '',
 				variant ? `fluid-tooltip-content-${variant}` : ''
 			)}
-			transition:fade={{ duration: 150 }}
+			transitionFn={fade}
+			transitionParams={{ duration: 150 }}
 		>
 			{#if content}
 				{@render content()}
 			{:else if text}
 				<Text type="span" class="fluid-tooltip-text text-xs whitespace-nowrap">{text}</Text>
 			{/if}
-		</div>
+		</Container>
 	{/if}
 </Container>
